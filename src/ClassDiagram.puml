@@ -1,0 +1,158 @@
+@startuml
+
+title Incident Management Application - Class Diagram
+
+' Diagram settings
+top to bottom direction
+skinparam linetype ortho
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam nodesep 60
+skinparam ranksep 80
+skinparam defaultFontSize 14
+scale max 2400 width
+
+' ==========================
+' Employee
+' ==========================
+
+class Employee {
+    - idEmployee : String
+    - name : String
+
+    + Employee(idEmployee : String, name : String)
+    + reportIncident() : void
+    + consultIncidentStatus(incident : Incident) : void
+    + getName() : String
+    + getIdEmployee() : String
+}
+
+' ==========================
+' Technician
+' ==========================
+
+class Technician {
+    - speciality : String
+
+    + Technician(idEmployee : String, name : String, speciality : String)
+    + processIncident() : void
+    + transferIncident() : void
+    + transferIncident(incident : Incident, newTechnician : Technician) : void
+    + getSpeciality() : String
+}
+
+' ==========================
+' SupervisorTechnician
+' ==========================
+
+class SupervisorTechnician {
+    + SupervisorTechnician(idEmployee : String, name : String, speciality : String)
+    + closeIncident(incident : Incident, history : History) : void
+    + returnToProcessing(incident : Incident, history : History) : void
+}
+
+' ==========================
+' Administrator
+' ==========================
+
+class Administrator {
+    + Administrator(idEmployee : String, name : String)
+    + produceReports(incident : Incident) : void
+}
+
+' ==========================
+' Incident
+' ==========================
+
+class Incident {
+    - idIncident : String
+    - type : String
+    - description : String
+    - priority : String
+    - status : String
+    - assignedTechnician : Technician
+
+    + Incident(idIncident : String, type : String, description : String, priority : String)
+    + updateStatus(newStatus : String) : void
+    + assignTechnician(technician : Technician) : void
+    + getStatus() : String
+    + getIdIncident() : String
+    + getDescription() : String
+    + getPriority() : String
+    + getType() : String
+    + getAssignedTechnician() : Technician
+}
+
+' ==========================
+' History
+' ==========================
+
+class History {
+    - entries : List<String>
+
+    + History()
+    + addEntry(status : String) : void
+    + addEntry() : void
+    + updateStatus(status : String) : void
+    + displayHistory() : void
+}
+
+' ==========================
+' Notification
+' ==========================
+
+class Notification {
+    - message : String
+    - date : Date
+
+    + Notification(message : String)
+    + send() : void
+    + getMessage() : String
+    + getDate() : Date
+}
+
+' ==========================
+' Main
+' ==========================
+
+class Main {
+    + {static} main(args : String[]) : void
+}
+
+' ==========================
+' Inheritance
+' ==========================
+
+Employee <|-- Technician
+Employee <|-- Administrator
+Technician <|-- SupervisorTechnician
+
+' ==========================
+' Association
+' ==========================
+
+Incident "0..*" --> "0..1" Technician : assigned to
+
+' ==========================
+' Dependencies
+' ==========================
+
+Employee ..> Incident : consults
+
+Technician ..> Incident : transfers
+
+Administrator ..> Incident : reports
+
+SupervisorTechnician ..> Incident : manages
+
+SupervisorTechnician ..> History : updates
+
+Main ..> Employee : creates
+Main ..> Technician : creates
+Main ..> SupervisorTechnician : creates
+Main ..> Administrator : creates
+Main ..> Incident : creates
+Main ..> History : creates
+Main ..> Notification : creates
+
+@enduml
