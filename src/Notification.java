@@ -6,6 +6,10 @@ public class Notification {
     private Date date;
 
     public Notification(String message) {
+        if (message == null || message.isBlank()) {
+            throw new IllegalArgumentException("Message cannot be empty.");
+        }
+
         this.message = message;
         this.date = new Date();
     }

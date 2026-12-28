@@ -12,12 +12,13 @@ public class Incident {
 
         if (idIncident == null ||
              idIncident.isBlank()
-                 ||type == null ||
-                  type.isBlank()
-                || description == null||
-                   description.isBlank()
-                || priority == null||
-                   priority.isBlank()) {
+
+                || type == null || 
+                type.isBlank()
+                || description == null ||
+                 description.isBlank()
+                || priority == null ||
+                 priority.isBlank()) {
 
             throw new IllegalArgumentException(
                 "Missing incident information."
@@ -49,6 +50,8 @@ public class Incident {
                 "Status cannot be null or empty."
             );
         }
+
+        newStatus = newStatus.trim().toLowerCase();
 
         boolean valid = false;
 
